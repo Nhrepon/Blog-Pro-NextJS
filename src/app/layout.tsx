@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Geist, Newsreader } from "next/font/google";
-import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import "@/app/globals.css";
 import { JsonLd } from "@/components/JsonLd";
 import { getSettings } from "@/lib/queries";
 import { siteNodes } from "@/lib/seo";
@@ -40,11 +38,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const [s, cats] = await Promise.all([getSettings(), getCategories()]);
   return (
     <html lang={s.inLanguage} className={`${sans.variable} ${serif.variable}`}>
-      <body className="min-h-screen flex flex-col">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-white p-2 rounded">Skip to content</a>
-        <Header />
-        <main id="main" className="flex-1">{children}</main>
-        <Footer />
+      <body className="min-h-screen">
+        {children}
         <JsonLd data={siteNodes(s, cats.filter((c) => c.count > 0))} />
         {s.webmcpEnabled === "yes" && <WebMcp />}
         {s.gaId && (

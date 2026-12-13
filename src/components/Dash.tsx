@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 export const PageHead = ({ title, children }: { title: string; children?: ReactNode }) => (
-  <div className="mb-6 flex items-center justify-between gap-4"><h1 className="font-serif text-3xl font-semibold">{title}</h1>{children}</div>
+  <div className="mb-6 flex flex-wrap items-center justify-between gap-3"><h1 className="font-serif text-2xl font-semibold sm:text-3xl">{title}</h1>{children}</div>
 );
 export const Panel = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
   <div className={`rounded-xl border border-line bg-surface ${className}`}>{children}</div>
