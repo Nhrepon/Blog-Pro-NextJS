@@ -1,0 +1,6 @@
+import "next-auth";
+declare module "next-auth" {
+  interface User { role?: string }
+  interface Session { user: { id: string; role: string; name?: string | null; email?: string | null } }
+}
+declare module "@auth/core/jwt" { interface JWT { role?: string } }
